@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pyrovolt Esports</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="pv-header">
+    <div class="pv-logo">
+      <span class="logo-mark">⚡</span>
+      <span class="logo-text">PYROVOLT</span>
+    </div>
+    <nav class="pv-nav">
+      <a href="#hero">Home</a>
+      <a href="#tournaments">Tournaments</a>
+      <a href="#players">Players</a>
+      <a href="#control-panel">Admin</a>
+    </nav>
+    <button class="btn-primary ghost-btn">Sign In</button>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+      <div class="hero-left">
+        <h1>Pyrovolt Esports Hub</h1>
+        <p>
+          Manage competitive <span class="accent">BGMI</span> &amp;
+          <span class="accent">Free Fire</span> tournaments, track squads, and
+          showcase your players — all in one place.
+        </p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="ctaJoin">
+            Join Upcoming Tournament
+          </button>
+          <button class="btn-outline" id="ctaExplore">
+            Explore Platform
+          </button>
+        </div>
+        <div class="hero-tags">
+          <span class="pill">Custom Rooms</span>
+          <span class="pill">Tiered Leagues</span>
+          <span class="pill">Player Profiles</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="stat-card">
+          <span class="stat-label">Active Tournaments</span>
+          <span class="stat-value" id="statTournaments">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Registered Players</span>
+          <span class="stat-value" id="statPlayers">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Supported Games</span>
+          <span class="stat-value">2</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME FILTER -->
+    <section class="game-filter">
+      <h2>Focus Games</h2>
+      <div class="game-tabs">
+        <button class="game-tab active" data-game="all">All</button>
+        <button class="game-tab" data-game="bgmi">BGMI</button>
+        <button class="game-tab" data-game="freefire">Free Fire</button>
+      </div>
+    </section>
+
+    <!-- TOURNAMENTS SECTION -->
+    <section id="tournaments" class="panel">
+      <div class="panel-header">
+        <h2>Upcoming Tournaments</h2>
+        <span class="panel-subtitle">
+          Inspired by platforms like Challengermode, but fully yours.
+        </span>
+      </div>
+      <div id="tournamentList" class="card-grid"></div>
+    </section>
+
+    <!-- PLAYERS SECTION -->
+    <section id="players" class="panel">
+      <div class="panel-header">
+        <h2>Featured Players</h2>
+        <span class="panel-subtitle">
+          Showcase your Pyrovolt squad — IGLs, assaulters, snipers & more.
+        </span>
+      </div>
+      <div id="playerList" class="card-grid players-grid"></div>
+    </section>
+
+    <!-- ADMIN / CONTROL PANEL -->
+    <section id="control-panel" class="panel admin-panel">
+      <div class="panel-header">
+        <h2>Control Panel</h2>
+        <span class="panel-subtitle">
+          Use this panel to quickly customize the site: add players & tournaments.
+        </span>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Add Tournament Form -->
+        <form id="formTournament" class="form-card">
+          <h3>Create Tournament</h3>
+          <label>
+            Title
+            <input type="text" name="title" placeholder="Pyrovolt BGMI Scrims" required />
+          </label>
+          <label>
+            Game
+            <select name="game">
+              <option value="bgmi">BGMI</option>
+              <option value="freefire">Free Fire</option>
+            </select>
+          </label>
+          <div class="grid-2">
+            <label>
+              Prize Pool (₹)
+              <input type="number" name="prizePool" placeholder="5000" />
+            </label>
+            <label>
+              Entry Fee (₹)
+              <input type="number" name="entryFee" placeholder="50" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>
+              Slots
+              <input type="number" name="slots" placeholder="100" />
+            </label>
+            <label>
+              Date
+              <input type="date" name="date" />
+            </label>
+          </div>
+          <label>
+            Status
+            <select name="status">
+              <option value="Upcoming">Upcoming</option>
+              <option value="Ongoing">Ongoing</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-primary full-width">Save Tournament</button>
+          <p class="hint">* This only edits in-memory data – perfect for local testing.</p>
+        </form>
+
+        <!-- Add Player Form -->
+        <form id="formPlayer" class="form-card">
+          <h3>Add Player</h3>
+          <label>
+            Nickname
+            <input type="text" name="nickname" placeholder="PYR-Blaze" required />
+          </label>
+          <div class="grid-2">
+            <label>
+              Role
+              <input type="text" name="role" placeholder="IGL / Fragger / Sniper" />
+            </label>
+            <label>
+              Game
+              <select name="game">
+                <option value="bgmi">BGMI</option>
+                <option value="freefire">Free Fire</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid-2">
+            <label>
+              Rank
+              <input type="text" name="rank" placeholder="Ace / Conqueror / GM" />
+            </label>
+            <label>
+              Country
+              <input type="text" name="country" placeholder="India" />
+            </label>
+          </div>
+          <button type="submit" class="btn-outline full-width">Save Player</button>
+          <p class="hint">
+            * Later, connect this to a real database for persistent profiles.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pv-footer">
+    <div>© <span id="year"></span> Pyrovolt Esports • Fire & Thunder in Every Lobby</div>
+    <div class="footer-links">
+      <a href="#">Discord</a>
+      <a href="#">Instagram</a>
+      <a href="#">Rules</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
